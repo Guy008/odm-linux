@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Remove passwords, tokens, stream URLs with credentials, public IPs, serial and MAC addresses before posting.**"
+  - type: input
+    id: version
+    attributes: {label: ODM Linux version, description: "odm --version"}
+    validations: {required: true}
+  - type: input
+    id: distro
+    attributes: {label: Linux distribution and Python version}
+    validations: {required: true}
+  - type: input
+    id: camera
+    attributes: {label: Camera brand / model / firmware, description: "from odm info"}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "Command or screen, what you expected, what you got"}
+    validations: {required: true}
+  - type: textarea
+    id: output
+    attributes: {label: Error output, render: text}

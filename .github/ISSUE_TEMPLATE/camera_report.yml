@@ -1,0 +1,23 @@
+name: Camera compatibility
+description: Tell us how ODM Linux works with your camera
+labels: [camera-report]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not paste serial numbers, MAC addresses, passwords or stream URLs with credentials.**"
+  - type: input
+    id: camera
+    attributes: {label: Brand / model / firmware}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: ODM Linux version}
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: Found by discovery?
+      options: ["Yes, multicast", "Only with --sweep", "No, added by address"]
+  - type: textarea
+    id: works
+    attributes: {label: What works / what fails, description: "Sections or commands"}
+    validations: {required: true}

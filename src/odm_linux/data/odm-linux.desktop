@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ODM Linux
+GenericName=ONVIF Device Manager
+Comment=Discover and configure ONVIF network cameras
+Exec=odm-gui
+Icon=odm-linux
+Terminal=false
+Categories=Network;Video;Utility;
+Keywords=onvif;camera;ip camera;ptz;rtsp;nvr;

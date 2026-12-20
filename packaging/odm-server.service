@@ -1,0 +1,26 @@
+# systemd user unit for odm-server (the ONVIF gateway for odm-gui on other computers).
+#
+#   odm-server init --bind <this-host-LAN-IP> --client <PC-IP> --camera cam1=<camera-ip>:<port>
+#   mkdir -p ~/.config/systemd/user && cp packaging/odm-server.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now odm-server
+#   loginctl enable-linger "$USER"     # keep it running when you are logged out
+[Unit]
+Description=ODM Linux server - ONVIF gateway for odm-gui
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/odm-server run
+Restart=on-failure
+RestartSec=30
+MemoryMax=256M
+CPUQuota=20%
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
