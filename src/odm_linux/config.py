@@ -5,7 +5,15 @@ import json
 import os
 from pathlib import Path
 
-PATH = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "odm-linux" / "config.json"
+def _config_dir() -> Path:
+    if os.environ.get("ODM_CONFIG_DIR"):
+        return Path(os.environ["ODM_CONFIG_DIR"])
+    if os.name == "nt":
+        return Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming") / "odm-linux"
+    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "odm-linux"
+
+
+PATH = _config_dir() / "config.json"
 
 _DEFAULT = {"default_account": {"username": "", "password": ""},
             "accounts": {},          # host -> {"username", "password"}
@@ -38,9 +46,10 @@ def sweep_targets(cfg: dict) -> list[str]:
 
 
 def save(cfg: dict) -> None:
-    PATH.parent.mkdir(parents=True, exist_ok=True)
+    PATH.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     tmp = PATH.with_suffix(".tmp")
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    tmp.unlink(missing_ok=True)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
     os.replace(tmp, PATH)

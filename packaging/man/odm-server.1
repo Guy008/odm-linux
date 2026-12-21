@@ -1,0 +1,22 @@
+.TH ODM-SERVER 1 "2026" "odm-linux" "User Commands"
+.SH NAME
+odm-server \- LAN gateway that lets odm-gui on another computer reach cameras
+.SH SYNOPSIS
+.B odm-server init
+\fB\-\-bind\fR \fIADDR\fR \fB\-\-client\fR \fIIP\fR \fB\-\-camera\fR \fINAME\fR=\fIHOST\fR:\fIPORT\fR ...
+.br
+.B odm-server run
+.SH DESCRIPTION
+For cameras on a network that only one machine can reach. The gateway
+listens on one explicit address (never 0.0.0.0), accepts only listed client
+addresses, requires a bearer token and forwards only to listed cameras.
+It is read-only unless writes are enabled in its configuration.
+.SH FILES
+.I ~/.config/odm-linux/server.json
+(mode 0600, holds the token).
+.br
+.I /usr/lib/systemd/user/odm-server.service
+\- enable with: systemctl \-\-user enable \-\-now odm-server
+.SH SEE ALSO
+.BR odm (1),
+.BR odm-gui (1)

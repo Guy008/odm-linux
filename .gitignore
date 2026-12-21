@@ -10,3 +10,5 @@ secrets/
 *.token
 server.json
 config.json
+packaging/pyinstaller/odm-linux.ico
+*.AppImage

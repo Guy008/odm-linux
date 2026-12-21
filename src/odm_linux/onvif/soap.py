@@ -20,6 +20,7 @@ lists. Use aslist() whenever a field may repeat.
 """
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 
 NS = {
@@ -81,8 +82,22 @@ def _scalar(v) -> str:
     return str(v)
 
 
+_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
+
+
+def check_name(name: str) -> str:
+    """Element / attribute names come from callers (and, through odm-server,
+    from remote clients): refuse anything that is not a plain XML name, so a
+    key can never inject markup into the signed envelope."""
+    if not isinstance(name, str) or not _NAME.match(name):
+        raise ValueError("invalid XML name: %r" % (name,))
+    return name
+
+
 def build(parent: ET.Element, key: str, value, ns_prefix: str, depth: int = 0) -> None:
     """Append element(s) `key` with `value` under `parent`."""
+    if depth > 32:
+        raise ValueError("parameters nested too deeply")
     if value is None:
         return
     if isinstance(value, (list, tuple)):
@@ -93,13 +108,15 @@ def build(parent: ET.Element, key: str, value, ns_prefix: str, depth: int = 0) -
         pfx, name = key.split(":", 1)
     else:
         pfx, name = (ns_prefix if depth == 0 else "tt"), key
-    el = ET.SubElement(parent, q(pfx, name))
+    if pfx not in NS:
+        raise ValueError("unknown namespace prefix: %r" % (pfx,))
+    el = ET.SubElement(parent, q(pfx, check_name(name)))
     if isinstance(value, dict):
         for k, v in value.items():
             if v is None:
                 continue
             if k.startswith("@"):
-                el.set(k[1:], _scalar(v))
+                el.set(check_name(k[1:]), _scalar(v))
             elif k == "#text":
                 el.text = _scalar(v)
             else:

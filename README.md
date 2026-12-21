@@ -1,122 +1,127 @@
 # ODM Linux
 
-**A native ONVIF Device Manager for Linux.** Find the IP cameras on your network,
-watch them live, and change their settings (time, network, users, video
-encoder, imaging, PTZ, events) without Windows and without Wine.
+**English** · [עברית](README.he.md)
 
-It is a desktop app (`odm-gui`), a command-line tool (`odm`) and a small Python
-library, all free and open source (MIT).
+**A native ONVIF Device Manager for Linux.** Find the IP cameras on your
+network, watch them live, and change their settings - time, network, users,
+video encoder, imaging, PTZ, events - without Windows and without Wine.
 
-- Talks standard ONVIF, so it is meant for any ONVIF camera or NVR. Tested so far
-  on several low-cost Wi-Fi cameras (HiSilicon and Fullhan based); reports for
-  other brands are very welcome.
-- Finds cameras that ordinary ONVIF discovery misses (see below).
-- Never stores passwords in plain sight: settings file is private (mode 600),
-  passwords are never printed, stream URIs are shown without credentials.
-- Optional **gateway server** so computers that cannot reach the camera network
-  can still use the GUI, without ever holding camera passwords.
+ODM Linux is a Qt desktop app (`odm-gui`), a command-line tool (`odm`), an
+optional LAN gateway (`odm-server`) and a small Python library. Free and open
+source (MIT).
 
-## Install
+<!-- ![ODM Linux main window](docs/screenshot.png) -->
 
-You need Linux with Python 3.10 or newer.
+## Features
 
-```bash
-git clone https://github.com/OWNER/odm-linux.git
-cd odm-linux
-./install.sh              # app + command line, adds "ODM Linux" to the menu
-./install.sh --no-gui     # command line only (much smaller)
-```
+- **Discovery that finds more cameras**: ONVIF multicast plus an optional direct
+  probe of the networks you choose - for Wi-Fi cameras, VLANs and firewalls that
+  drop multicast.
+- **Live view**: RTSP through Qt Multimedia, with automatic snapshot fallback.
+- **16 management screens**: identification, time/NTP, maintenance (reboot,
+  factory reset, backup/restore, firmware upload), network, users, system log,
+  relays, web page, events, video encoder, imaging, profiles, PTZ with presets,
+  analytics (read-only).
+- **ONVIF explorer** and `odm call`: send *any* ONVIF operation to any service.
+- **Scriptable CLI** with JSON output, and a Python API.
+- **odm-server**: use the app from a computer that cannot reach the cameras,
+  without that computer ever holding camera passwords. Read-only by default.
+- **Careful with secrets**: settings file is private (mode 600), passwords are
+  never printed, stream URIs are shown without credentials.
 
-No root needed: it installs for your user only (`~/.local`). It uses
-[pipx](https://pipx.pypa.io) if you have it, otherwise a private virtualenv.
-To remove: `./uninstall.sh` (add `--purge` to delete your settings too).
+## Download
 
-Other ways (pip, pipx straight from GitHub, distribution notes):
-[docs/INSTALL.md](docs/INSTALL.md).
+From the [Releases page](https://github.com/OWNER/odm-linux/releases):
 
-## Quick start
-
-```bash
-odm discover                       # find cameras
-odm account set admin              # store the camera login (asks for the password)
-odm info 192.168.0.50:8000         # model, firmware, services, profiles
-odm snapshot 192.168.0.50:8000 -o cam.jpg
-odm-gui                            # or open "ODM Linux" from the application menu
-```
-
-## The app
-
-Left: login, device list (Refresh / Add / Settings). Middle: the device card and
-its sections. Right: the selected section.
-
-| Device            | Video channel                    |
-|-------------------|----------------------------------|
-| Identification    | Live video                       |
-| Time settings     | Video streaming (encoder)        |
-| Maintenance       | Imaging settings                 |
-| Network settings  | Profiles                         |
-| User management   | PTZ control                      |
-| System log        | Analytics and rules (read-only)  |
-| Relays            |                                  |
-| Web page          |                                  |
-| Events            |                                  |
-| ONVIF explorer    |                                  |
-
-The **ONVIF explorer** can call *any* ONVIF operation on any service, so
-nothing a camera supports is out of reach. Full guide: [docs/GUI.md](docs/GUI.md).
-
-## Discovery that finds more cameras
-
-Standard ONVIF discovery is a multicast probe, and many Wi-Fi cameras, guest
-networks and firewalls drop it. ODM Linux can also send the same small probe
-directly to each address of a network you choose:
-
-```bash
-odm discover --sweep 192.168.0.0/24 --save    # probe this network, remember it
-odm discover                                  # from now on: multicast + saved networks
-```
-
-Only the networks you list are probed (you can exclude addresses too). See
-[docs/CLI.md](docs/CLI.md#discover).
-
-## Documentation
-
-| | |
+| System | File |
 |---|---|
-| [docs/INSTALL.md](docs/INSTALL.md) | all install methods, upgrading, removing |
-| [docs/GUI.md](docs/GUI.md) | using the desktop app |
-| [docs/CLI.md](docs/CLI.md) | every `odm` command with examples |
-| [docs/SERVER.md](docs/SERVER.md) | `odm-server`: use the app from another computer |
-| [docs/LIBRARY.md](docs/LIBRARY.md) | using ODM Linux from Python |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | camera not found, NotAuthorized, no video... |
+| Debian, Ubuntu, Linux Mint | `odm-linux_<ver>_all.deb` |
+| Fedora, RHEL-likes, openSUSE | `odm-linux-<ver>-1.noarch.rpm` |
+| Arch, Manjaro | AUR `odm-linux`, or `odm-linux-<ver>-1-any.pkg.tar.zst` |
+| Any x86_64 Linux (glibc 2.35+) | `ODM_Linux-<ver>-x86_64.AppImage` |
+| Windows 10/11 x64 (experimental) | `ODM_Linux-<ver>-windows-x64-setup.exe` |
 
-## Support
+## Quick install
+
+```bash
+# Debian / Ubuntu / Mint
+sudo apt install ./odm-linux_<ver>_all.deb
+# Fedora
+sudo dnf install ./odm-linux-<ver>-1.noarch.rpm
+# Arch / Manjaro
+yay -S odm-linux                      # or: sudo pacman -U odm-linux-<ver>-1-any.pkg.tar.zst
+sudo pacman -S pyside6                # for the GUI
+# Any distribution
+chmod +x ODM_Linux-<ver>-x86_64.AppImage && ./ODM_Linux-<ver>-x86_64.AppImage
+# From source, per user, no sudo
+git clone https://github.com/OWNER/odm-linux.git && cd odm-linux && ./install.sh
+```
+
+The `.deb` GUI uses the distribution's PySide6, available on Debian 13+ and
+Ubuntu 25.04+. On Debian 12 and Ubuntu 22.04/24.04 the `.deb` gives you the
+CLI and server; use the AppImage or `install.sh` for the GUI.
+Details: [Installation](docs/en/install.md).
+
+```bash
+odm discover --sweep 192.168.0.0/24    # find cameras
+odm account set admin                  # store the camera login
+odm info 192.168.0.50:8000
+odm-gui                                # or "ODM Linux" in the application menu
+```
+
+## Manual
+
+[English manual](docs/en/index.md) · [מדריך בעברית](docs/he/index.md)
+
+[Install](docs/en/install.md) · [Quick start](docs/en/quickstart.md) ·
+[Desktop app](docs/en/gui.md) · [CLI](docs/en/cli.md) ·
+[odm-server](docs/en/server.md) · [Compatibility](docs/en/compatibility.md) ·
+[Security](docs/en/security.md) · [Troubleshooting](docs/en/troubleshooting.md) ·
+[FAQ](docs/en/faq.md) · [Python library](docs/en/library.md)
+
+## Supported / not supported
+
+**Supported:** ONVIF Profile S core - WS-Discovery and unicast probing, device
+management, Media1 profiles and encoder, RTSP live view and snapshots, PTZ,
+imaging, PullPoint events, users, network, time/NTP, reboot/reset,
+backup/restore, firmware upload, relays. Any other operation via the explorer
+or `odm call`. Tested with a handful of real cameras.
+
+**Not supported:** recording / NVR and Profile G playback, audio and audio
+backchannel, analytics rule editing, event push (only PullPoint), certificate
+/ HTTPS management, IPv6 configuration screens, vendor cloud / P2P apps.
+Full matrix: [Compatibility](docs/en/compatibility.md).
+
+**Platforms:** Linux x86_64 (packages verified on Debian 12/13, Ubuntu
+22.04/24.04, Fedora 41, Arch). Windows: new and experimental, tested by CI only.
+
+## Status
+
+Beta. Reading is well tested on real cameras; settings changes are implemented
+for every screen but were tried on fewer models. **Changing network settings,
+users or the video encoder can disconnect recorders that use the camera** -
+the app asks before those changes.
+
+## Security
+
+Logins are stored in plain text in a mode-600 file; `odm-server` is plain HTTP
+(use it on a trusted LAN or through a VPN / SSH tunnel). See
+[Security](docs/en/security.md). Report vulnerabilities privately:
+[SECURITY.md](SECURITY.md).
+
+## Support and contributing
 
 - Questions and bugs: [GitHub Issues](https://github.com/OWNER/odm-linux/issues).
-  Please read [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) first, and
-  **never paste passwords or stream URLs with credentials** in an issue.
-- Security problems: see [SECURITY.md](SECURITY.md) (private report, please).
+  Read [Troubleshooting](docs/en/troubleshooting.md) first and **never paste
+  passwords or stream URLs with credentials**.
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Status and scope
-
-Beta. Reading everything is well tested on real cameras; settings changes are
-implemented for all the screens above but have been tried on fewer camera
-models. **Changing network settings, users or the video encoder can disconnect
-recorders (NVR/Frigate/Blue Iris) that use the camera** - the app warns before
-those changes.
-
-Not included (compared with the Windows ODM): certificates, receivers, the
-action engine, NVA analytics devices, metadata overlay and the analytics rule
-editors. These operations are still reachable through the ONVIF explorer and
-`odm call`.
 
 ## How it was made
 
-ODM Linux is a new, independent implementation in Python. The behaviour of the
-Windows ONVIF Device Manager (its screens, and which ONVIF operations each one
-uses) was studied to reproduce the same feature set; no code from it is
-included. Requests are built from plain Python dicts, no WSDL files.
+A new, independent implementation in Python. The behaviour of the Windows
+ONVIF Device Manager (its screens, and which ONVIF operations each uses) was
+studied to reproduce the same feature set; no code from it is included.
+Requests are built from plain Python dicts, no WSDL files.
 
 Not affiliated with ONVIF or with the authors of the Windows ONVIF Device
 Manager. "ONVIF" is a trademark of ONVIF Inc.

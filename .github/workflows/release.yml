@@ -1,18 +1,62 @@
 name: Release
+# Push a tag like v0.2.0 -> builds every package and publishes a GitHub Release.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  release:
+  linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: "3.12"}
-      - run: pip install build && python -m build
-      - uses: softprops/action-gh-release@v2
+      - run: pip install pytest requests && python -m pytest -q
+      - run: pip install build && python -m build --outdir dist/packages
+      - run: packaging/build-packages.sh
+      - run: packaging/build-appimage.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: {name: linux, path: dist/packages/*}
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      - run: pip install "pyinstaller>=6.10" "PySide6-Essentials>=6.6,<6.9" "PySide6-Addons>=6.6,<6.9" requests pytest
+      - run: python -m pytest -q
+        env: {PYTHONPATH: src}
+      - name: Icon
+        run: python packaging/pyinstaller/make_icon.py src/odm_linux/data/odm-linux.svg packaging/pyinstaller/odm-linux.ico 256
+        env: {QT_QPA_PLATFORM: offscreen}
+      - run: pyinstaller --noconfirm packaging/pyinstaller/odm.spec
+      - name: Smoke test
+        run: |
+          dist\odm-linux\odm.exe --version
+          dist\odm-linux\odm-server.exe --version
+      - name: Installer
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path src/odm_linux/__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress; $env:Path += ";C:\Program Files (x86)\Inno Setup 6" }
+          iscc /DAppVersion=$v /DSourceDir=..\..\dist\odm-linux packaging\windows\odm-linux.iss
+          Compress-Archive -Path dist\odm-linux -DestinationPath "dist\packages\ODM_Linux-$v-windows-x64-portable.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: {name: windows, path: dist/packages/*}
+  publish:
+    needs: [linux, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {path: out, merge-multiple: true}
+      - run: cd out && rm -f SHA256SUMS && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
-          files: dist/*
+          files: out/*
           generate_release_notes: true
+          draft: true

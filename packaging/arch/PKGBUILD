@@ -1,0 +1,35 @@
+# Maintainer: ODM Linux contributors
+# AUR package built from the release source tarball.
+pkgname=odm-linux
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="ONVIF Device Manager: discover, view and configure ONVIF IP cameras (GUI, CLI, LAN gateway)"
+arch=('any')
+url="https://github.com/OWNER/odm-linux"
+license=('MIT')
+depends=('python>=3.10' 'python-requests')
+optdepends=('pyside6: desktop application (odm-gui)')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+checkdepends=('python-pytest')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')  # replace with the release tarball's sha256 (updpkgsums)
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  PYTHONPATH=src pytest -q
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 src/odm_linux/data/odm-linux.desktop "$pkgdir/usr/share/applications/odm-linux.desktop"
+  install -Dm644 src/odm_linux/data/odm-linux.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/odm-linux.svg"
+  install -Dm644 packaging/linux/odm-server.service "$pkgdir/usr/lib/systemd/user/odm-server.service"
+  for m in packaging/man/*.1; do install -Dm644 "$m" "$pkgdir/usr/share/man/man1/$(basename "$m")"; done
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

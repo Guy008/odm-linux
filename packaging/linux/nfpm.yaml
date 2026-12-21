@@ -1,0 +1,48 @@
+# nfpm config: one description -> .deb, .rpm and Arch packages.
+# Built by packaging/build-packages.sh (do not run nfpm directly).
+name: odm-linux
+arch: all
+platform: linux
+version: ${ODM_VERSION}
+release: 1
+section: video
+priority: optional
+maintainer: ODM Linux contributors <${ODM_MAINTAINER_EMAIL}>
+description: |
+  ONVIF Device Manager for Linux.
+  Discover, view and configure ONVIF IP cameras: live video, PTZ, imaging,
+  network, users and events, from a Qt desktop app (odm-gui), a command line
+  tool (odm) and an optional LAN gateway (odm-server).
+vendor: ODM Linux
+homepage: ${ODM_HOMEPAGE}
+license: MIT
+depends:
+  - python3
+  - python3-requests
+recommends: []
+overrides:
+  deb:
+    recommends:
+      - python3-pyside6.qtwidgets
+      - python3-pyside6.qtmultimedia
+      - python3-pyside6.qtmultimediawidgets
+      - python3-pyside6.qtsvg
+  rpm:
+    depends:
+      - python3 >= 3.10
+      - python3-requests
+    recommends:
+      - python3-pyside6
+  archlinux:
+    depends:
+      - python>=3.10
+      - python-requests
+archlinux:
+  packager: ODM Linux contributors
+scripts:
+  postinstall: ./postinstall.sh
+  preremove: ./preremove.sh
+contents:
+  - src: ./stage/usr/
+    dst: /usr/
+    type: tree

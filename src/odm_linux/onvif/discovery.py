@@ -72,6 +72,31 @@ def scope_value(scopes: list[str], key: str) -> str:
 SKIP_IFACE_PREFIXES = ("docker", "br-", "veth", "virbr", "tun", "tap", "wg", "tailscale", "zt")
 
 
+def _ip_addr() -> list:
+    """`ip -j -4 addr` on Linux; on other systems a best-effort equivalent
+    (each local IPv4 address with an assumed /24)."""
+    import shutil
+    if shutil.which("ip"):
+        return json.loads(subprocess.run(["ip", "-j", "-4", "addr"], capture_output=True,
+                                         text=True, timeout=3).stdout or "[]")
+    addrs = set()
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            addrs.add(info[4][0])
+    except OSError:
+        pass
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("192.0.2.1", 9))
+        addrs.add(s.getsockname()[0])
+        s.close()
+    except OSError:
+        pass
+    return [{"ifname": "if%d" % i, "flags": ["UP"],
+             "addr_info": [{"family": "inet", "local": a, "prefixlen": 24}]}
+            for i, a in enumerate(sorted(a for a in addrs if not a.startswith("127.")))]
+
+
 def _usable_iface(itf: dict) -> bool:
     flags = itf.get("flags", [])
     if "UP" not in flags or "LOOPBACK" in flags:
@@ -82,8 +107,7 @@ def _usable_iface(itf: dict) -> bool:
 def local_ipv4() -> list[str]:
     out: list[str] = []
     try:
-        data = json.loads(subprocess.run(["ip", "-j", "-4", "addr"], capture_output=True,
-                                         text=True, timeout=3).stdout or "[]")
+        data = _ip_addr()
         for itf in data:
             if not _usable_iface(itf):
                 continue
@@ -108,8 +132,7 @@ def _iface_networks() -> dict[str, str]:
     import ipaddress
     out: dict[str, str] = {}
     try:
-        data = json.loads(subprocess.run(["ip", "-j", "-4", "addr"], capture_output=True,
-                                         text=True, timeout=3).stdout or "[]")
+        data = _ip_addr()
     except Exception:
         return out
     for itf in data:
@@ -127,8 +150,7 @@ def local_networks() -> list[str]:
     import ipaddress
     nets: list[str] = []
     try:
-        data = json.loads(subprocess.run(["ip", "-j", "-4", "addr"], capture_output=True,
-                                         text=True, timeout=3).stdout or "[]")
+        data = _ip_addr()
     except Exception:
         return nets
     for itf in data:

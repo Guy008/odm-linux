@@ -290,6 +290,8 @@ def cmd_desktop(a):
     import os
     import shutil
     from importlib.resources import files
+    if os.name == "nt":
+        raise SystemExit("odm desktop is for Linux; the Windows installer adds a Start-menu entry")
     data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
     app = data / "applications" / "odm-linux.desktop"
     icon = data / "icons/hicolor/scalable/apps/odm-linux.svg"

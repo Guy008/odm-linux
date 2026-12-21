@@ -1,0 +1,64 @@
+.TH ODM 1 "2026" "odm-linux" "User Commands"
+.SH NAME
+odm \- ONVIF Device Manager for Linux, command line
+.SH SYNOPSIS
+.B odm
+[\fB\-V\fR] \fICOMMAND\fR [\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B odm
+discovers ONVIF IP cameras on the local network and reads or changes their
+settings. The graphical program is
+.BR odm-gui (1);
+the optional LAN gateway is
+.BR odm-server (1).
+Run
+.B odm \fICOMMAND\fR \-\-help
+for the options of each command.
+.SH COMMANDS
+.TP
+.B discover
+Find cameras with WS-Discovery multicast and an optional unicast sweep of configured networks.
+.TP
+.B info \fIHOST\fR
+Identification, services, network settings and media profiles.
+.TP
+.B profiles, stream-uri, snapshot \fIHOST\fR
+Media profiles, the RTSP address of a profile, a JPEG snapshot.
+.TP
+.B events \fIHOST\fR
+Print events (motion and others) through a PullPoint subscription.
+.TP
+.B time, name, users \fIHOST\fR
+Show the clock, name and users; options change them.
+.TP
+.B ptz \fIHOST\fR
+Move a PTZ camera, go to or save presets.
+.TP
+.B reboot \fIHOST\fR
+Reboot the device (asks for confirmation).
+.TP
+.B call \fIHOST SERVICE OP\fR [\fIJSON\fR]
+Call any ONVIF operation directly. Can change the camera.
+.TP
+.B account
+Store, list or remove the user name and password used for cameras.
+.TP
+.B desktop
+Add (with \-\-remove: delete) the application-menu entry for odm-gui.
+.SH ENVIRONMENT
+.TP
+.B ODM_PASSWORD
+Password to use instead of \-p (keeps it out of the process list and shell history).
+.SH FILES
+.TP
+.I ~/.config/odm-linux/config.json
+Accounts and manual devices, mode 0600. Passwords are stored in plain text,
+readable only by your user.
+.SH SECURITY
+Commands that change a camera only run when asked explicitly. Passwords are
+never printed. See /usr/share/doc/odm-linux/SECURITY.md.
+.SH SEE ALSO
+.BR odm-gui (1),
+.BR odm-server (1)
+.br
+/usr/share/doc/odm-linux/

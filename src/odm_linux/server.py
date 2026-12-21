@@ -51,7 +51,10 @@ log = logging.getLogger("odm-server")
 # Operations that do not change the device even though their names do not start with Get.
 READ_OPS = {"CreatePullPointSubscription", "PullMessages", "Renew", "Unsubscribe", "SetSynchronizationPoint"}
 # Reads that are still refused remotely (large, or expose secrets / vendor dumps).
-BLOCKED_READS = {"GetSystemBackup", "GetSystemSupportInformation", "GetSystemUris"}
+BLOCKED_READS = {"GetSystemBackup", "GetSystemSupportInformation", "GetSystemUris", "GetSystemLog",
+                 "GetPkcs10Request", "GetCertificates", "GetCACertificates",
+                 "GetCertificatesStatus", "GetClientCertificateMode", "GetAccessPolicy",
+                 "GetDot1XConfiguration", "GetDot1XConfigurations", "GetPasswordComplexityConfiguration"}
 
 
 def is_write(op: str) -> bool:
@@ -77,7 +80,8 @@ def load_server_config(path: Path = SERVER_PATH) -> dict:
 def _write_private(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    tmp.unlink(missing_ok=True)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     os.replace(tmp, path)
@@ -191,6 +195,7 @@ class Handler(BaseHTTPRequestHandler):
     token: str
     server_version = "odm-server/" + __version__
     sys_version = ""
+    timeout = 30  # seconds per socket read: slow clients cannot hold threads forever
 
     def log_message(self, fmt, *args):  # quiet default access log
         pass
@@ -280,7 +285,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._err(404, "not found")
         try:
             n = int(self.headers.get("Content-Length", "0"))
-            if n > 4 * 1024 * 1024:
+            if n < 0 or n > 1024 * 1024:
                 return self._err(413, "request too large")
             req = json.loads(self.rfile.read(n) or b"{}")
             name, svc, op = req["device"], req["service"], req["op"]
@@ -298,6 +303,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if write:
             log.warning("WRITE %s from %s: %s.%s", name, self.client_address[0], svc, op)
+        params = req.get("params")
+        if params is not None and not isinstance(params, dict):
+            return self._err(400, "params must be an object")
         try:
             if req.get("xml"):
                 parsed, raw = dev.call(svc, op, req.get("params"), want_xml=True)
@@ -307,6 +315,30 @@ class Handler(BaseHTTPRequestHandler):
             if write:
                 log.warning("WRITE %s from %s: %s.%s failed: %s", name, self.client_address[0], svc, op, e)
             self._send(502, self._onvif_error(e))
+        except ValueError as e:
+            self._send(400, {"error": str(e)})
+        except Exception:
+            log.exception("internal error on %s.%s", svc, op)
+            self._send(500, {"error": "internal error"})
+
+
+class _BoundedServer(ThreadingHTTPServer):
+    """At most 16 requests at a time; more connections wait in the backlog."""
+    _slots = threading.BoundedSemaphore(16)
+
+    def process_request(self, request, client_address):
+        self._slots.acquire()
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._slots.release()
 
 
 def serve(cfg: dict) -> None:
@@ -315,7 +347,7 @@ def serve(cfg: dict) -> None:
     binds = [cfg["bind"]]
     servers = []
     for b in binds:
-        h = ThreadingHTTPServer((b, int(cfg["port"])), Handler)
+        h = _BoundedServer((b, int(cfg["port"])), Handler)
         h.daemon_threads = True
         servers.append(h)
     log.info("odm-server %s listening on %s port %s, %d camera(s), %d client network(s), writes %s",

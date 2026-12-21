@@ -101,6 +101,9 @@ class OnvifDevice:
         self.rewrite_host = rewrite_host
         self.http = requests.Session()
         self.http.verify = verify_tls
+        # Many cameras only offer HTTP Basic for snapshots. It goes to the camera
+        # itself only (redirects are never followed); set False to refuse it.
+        self.allow_basic_auth = True
         self.http.trust_env = False  # cameras are LAN devices; ignore proxy env
         self._digest: HTTPDigestAuth | None = None
         self._time_offset: float | None = None  # device_utc - local_utc, seconds
@@ -193,11 +196,13 @@ class OnvifDevice:
         if raw_body is not None:
             body.append(raw_body)
         else:
-            req = ET.SubElement(body, q(ns_prefix, op))
+            req = ET.SubElement(body, q(ns_prefix, soap.check_name(op)))
             if isinstance(params, dict):
                 for k, v in params.items():
+                    if not isinstance(k, str):
+                        raise ValueError("parameter names must be strings")
                     if k.startswith("@"):
-                        req.set(k[1:], soap._scalar(v))
+                        req.set(soap.check_name(k[1:]), soap._scalar(v))
                     else:
                         soap.build(req, k, v, ns_prefix, 0)
         return b'<?xml version="1.0" encoding="utf-8"?>' + ET.tostring(env, encoding="utf-8")
@@ -393,17 +398,36 @@ class OnvifDevice:
         if not uri:
             raise OnvifError("device returned no snapshot URI")
         try:
-            r = self.http.get(uri, timeout=self.timeout)
-            if r.status_code == 401 and self.username:
-                kind = r.headers.get("WWW-Authenticate", "").lower()
-                auth = HTTPDigestAuth(self.username, self.password) if "digest" in kind \
-                    else (self.username, self.password)
-                r = self.http.get(uri, timeout=self.timeout, auth=auth)
+            # No redirects: a device (or someone spoofing it) must not be able to
+            # send this request, and the credentials answering it, to another host.
+            r = self._get_capped(uri, None)
+            if r[0] == 401 and self.username:
+                kind = r[1].lower()
+                if "digest" in kind:
+                    auth = HTTPDigestAuth(self.username, self.password)
+                elif uri.lower().startswith("https:") or self.allow_basic_auth:
+                    auth = (self.username, self.password)
+                else:
+                    raise OnvifError("snapshot needs HTTP Basic authentication over plain HTTP; "
+                                     "refused so the password is not sent in clear text", http_status=401)
+                r = self._get_capped(uri, auth)
         except requests.RequestException as e:
             raise OnvifError("snapshot download failed: %s" % _short(e)) from None
-        if r.status_code != 200:
-            raise OnvifError("snapshot download failed: HTTP %d" % r.status_code, http_status=r.status_code)
-        return r.content
+        if r[0] != 200:
+            raise OnvifError("snapshot download failed: HTTP %d" % r[0], http_status=r[0])
+        return r[2]
+
+    MAX_SNAPSHOT = 16 * 1024 * 1024
+
+    def _get_capped(self, uri: str, auth) -> tuple[int, str, bytes]:
+        with self.http.get(uri, timeout=self.timeout, auth=auth, allow_redirects=False, stream=True) as r:
+            buf = bytearray()
+            if r.status_code == 200:
+                for chunk in r.iter_content(65536):
+                    buf += chunk
+                    if len(buf) > self.MAX_SNAPSHOT:
+                        raise OnvifError("snapshot larger than %d MB" % (self.MAX_SNAPSHOT >> 20))
+            return r.status_code, r.headers.get("WWW-Authenticate", ""), bytes(buf)
 
     def authed_uri(self, uri: str) -> str:
         """RTSP/HTTP URI with credentials embedded (for handing to a player).
