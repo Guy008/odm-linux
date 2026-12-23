@@ -12,6 +12,22 @@ source (MIT).
 
 <!-- ![ODM Linux main window](docs/screenshot.png) -->
 
+<div dir="rtl">
+
+## בעברית
+
+**‏ODM Linux היא תוכנה חופשית לניהול מצלמות IP בלינוקס.** היא מוצאת את המצלמות
+ברשת, מציגה אותן בשידור חי ומאפשרת לשנות את ההגדרות שלהן: שעה, רשת, משתמשים,
+איכות וידאו, תמונה, תנועת המצלמה (PTZ) ועוד. היא מתאימה למצלמות שתומכות בתקן ONVIF.
+
+1. **מתקינים:** [הוראות התקנה](docs/he/install.md) ל-Debian, ‏Ubuntu, ‏Fedora, ‏Arch ול-Windows (ניסיוני).
+2. **מתחילים:** [מאפס לתמונה חיה בחמש דקות](docs/he/quickstart.md).
+3. **נתקעתם?** [פתרון תקלות](docs/he/troubleshooting.md) ו[שאלות נפוצות](docs/he/faq.md).
+
+**[לדף המלא בעברית](README.he.md)** · [המדריך המלא](docs/he/index.md) · [מה נתמך ומה לא](docs/he/compatibility.md) · [אבטחה](docs/he/security.md)
+
+</div>
+
 ## Features
 
 - **Discovery that finds more cameras**: ONVIF multicast plus an optional direct
