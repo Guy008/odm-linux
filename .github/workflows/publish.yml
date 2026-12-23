@@ -1,0 +1,34 @@
+name: Publish release
+# Push .github/release-notes/vX.Y.Z.md to main -> checks the files of that
+# version's draft release, sets the notes and publishes it.
+on:
+  push:
+    branches: [main]
+    paths: [".github/release-notes/v*.md"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check files and publish
+        run: |
+          set -euo pipefail
+          v=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/odm_linux/__init__.py)
+          notes=".github/release-notes/v$v.md"
+          test -f "$notes"
+          mkdir out && gh release download "v$v" --dir out
+          cd out && ls -l
+          for f in *.deb *.rpm *.pkg.tar.zst *.AppImage *windows-x64-setup.exe *windows-x64-portable.zip *.whl *.tar.gz; do
+            test -s "$f" || { echo "missing: $f"; exit 1; }
+            grep -qF "$f" SHA256SUMS || { echo "no checksum: $f"; exit 1; }
+          done
+          sha256sum -c SHA256SUMS
+          cd ..
+          gh release edit "v$v" --notes-file "$notes" --title "ODM Linux $v" --draft=false --latest

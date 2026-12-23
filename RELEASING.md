@@ -8,6 +8,8 @@
 3. Commit, then tag and push: `git tag -a v0.2.0 -m v0.2.0 && git push --follow-tags`
 4. The **Release** workflow builds the `.deb`, `.rpm`, Arch package, AppImage,
    wheel/sdist and the Windows installer and zip, and creates a **draft**
-   release with `SHA256SUMS`. Check the files, then publish the draft.
+   release with `SHA256SUMS`. Check the files, then publish the draft by pushing
+   `.github/release-notes/vX.Y.Z.md` (the **Publish release** workflow verifies
+   the files first), or with the button on GitHub.
 5. AUR: in the AUR repo, copy `packaging/arch/PKGBUILD`, run `updpkgsums`
    and `makepkg --printsrcinfo > .SRCINFO`, commit and push.
