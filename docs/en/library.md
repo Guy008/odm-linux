@@ -3,7 +3,7 @@
 [Manual index](index.md) · [עברית](../he/library.md)
 
 ```bash
-pip install "odm-linux @ git+https://github.com/OWNER/odm-linux.git"
+pip install "odm-linux @ git+https://github.com/Guy008/odm-linux.git"
 ```
 
 Needs Python 3.10+ and `requests`. The GUI extra (`odm-linux[gui]`) is not needed.

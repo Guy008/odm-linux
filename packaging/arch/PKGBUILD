@@ -5,7 +5,7 @@ pkgver=0.2.0
 pkgrel=1
 pkgdesc="ONVIF Device Manager: discover, view and configure ONVIF IP cameras (GUI, CLI, LAN gateway)"
 arch=('any')
-url="https://github.com/OWNER/odm-linux"
+url="https://github.com/Guy008/odm-linux"
 license=('MIT')
 depends=('python>=3.10' 'python-requests')
 optdepends=('pyside6: desktop application (odm-gui)')

@@ -31,7 +31,7 @@ source (MIT).
 
 ## Download
 
-From the [Releases page](https://github.com/OWNER/odm-linux/releases):
+From the [Releases page](https://github.com/Guy008/odm-linux/releases):
 
 | System | File |
 |---|---|
@@ -54,7 +54,7 @@ sudo pacman -S pyside6                # for the GUI
 # Any distribution
 chmod +x ODM_Linux-<ver>-x86_64.AppImage && ./ODM_Linux-<ver>-x86_64.AppImage
 # From source, per user, no sudo
-git clone https://github.com/OWNER/odm-linux.git && cd odm-linux && ./install.sh
+git clone https://github.com/Guy008/odm-linux.git && cd odm-linux && ./install.sh
 ```
 
 The `.deb` GUI uses the distribution's PySide6, available on Debian 13+ and
@@ -111,7 +111,7 @@ Logins are stored in plain text in a mode-600 file; `odm-server` is plain HTTP
 
 ## Support and contributing
 
-- Questions and bugs: [GitHub Issues](https://github.com/OWNER/odm-linux/issues).
+- Questions and bugs: [GitHub Issues](https://github.com/Guy008/odm-linux/issues).
   Read [Troubleshooting](docs/en/troubleshooting.md) first and **never paste
   passwords or stream URLs with credentials**.
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).

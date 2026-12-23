@@ -18,4 +18,4 @@ command-line tool (`odm`), a small LAN gateway (`odm-server`) and a Python libra
 | [FAQ](faq.md) | short answers to common questions |
 | [Python library](library.md) | using ODM Linux from your own scripts |
 
-Project home: https://github.com/OWNER/odm-linux
+Project home: https://github.com/Guy008/odm-linux

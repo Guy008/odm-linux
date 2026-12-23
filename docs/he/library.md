@@ -5,7 +5,7 @@
 [לתוכן העניינים](index.md) · [English](../en/library.md)
 
 ```bash
-pip install "odm-linux @ git+https://github.com/OWNER/odm-linux.git"
+pip install "odm-linux @ git+https://github.com/Guy008/odm-linux.git"
 ```
 
 דרושים Python 3.10 ומעלה ו-`requests`. התוספת הגרפית (`odm-linux[gui]`) לא נחוצה.

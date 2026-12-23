@@ -34,7 +34,7 @@ cp packaging/linux/nfpm.yaml packaging/linux/postinstall.sh packaging/linux/prer
 mkdir -p "$OUT"
 export ODM_VERSION=$VERSION
 export ODM_HOMEPAGE=${ODM_HOMEPAGE:-$(sed -n 's/^Homepage = "\(.*\)"/\1/p' pyproject.toml)}
-export ODM_MAINTAINER_EMAIL=${ODM_MAINTAINER_EMAIL:-odm-linux@users.noreply.github.com}
+export ODM_MAINTAINER_EMAIL=${ODM_MAINTAINER_EMAIL:-90601890+Guy008@users.noreply.github.com}
 run_nfpm() {
   if command -v nfpm >/dev/null; then (cd "$WORK" && nfpm "$@")
   else

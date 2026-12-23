@@ -30,7 +30,7 @@
 
 ## הורדה
 
-מ[דף ה-Releases](https://github.com/OWNER/odm-linux/releases):
+מ[דף ה-Releases](https://github.com/Guy008/odm-linux/releases):
 
 | מערכת | קובץ |
 |---|---|
@@ -53,7 +53,7 @@ sudo pacman -S pyside6                # for the GUI
 # Any distribution
 chmod +x ODM_Linux-<ver>-x86_64.AppImage && ./ODM_Linux-<ver>-x86_64.AppImage
 # From source, per user, no sudo
-git clone https://github.com/OWNER/odm-linux.git && cd odm-linux && ./install.sh
+git clone https://github.com/Guy008/odm-linux.git && cd odm-linux && ./install.sh
 ```
 
 הממשק הגרפי בחבילת ה-deb משתמש ב-PySide6 של ההפצה, שקיים ב-Debian 13 ומעלה
@@ -106,7 +106,7 @@ PullPoint, משתמשים, רשת, שעה/NTP, הפעלה מחדש/איפוס, �
 
 ## תמיכה ותרומה
 
-- שאלות ובאגים: [GitHub Issues](https://github.com/OWNER/odm-linux/issues).
+- שאלות ובאגים: [GitHub Issues](https://github.com/Guy008/odm-linux/issues).
   קראו קודם את [פתרון התקלות](docs/he/troubleshooting.md), ו**לעולם אל תדביקו
   סיסמאות או כתובות זרם עם פרטי התחברות**.
 - תרומה לפרויקט: [CONTRIBUTING.md](CONTRIBUTING.md).

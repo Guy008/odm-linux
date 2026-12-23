@@ -69,7 +69,7 @@
 
 ## דיווח על בעיה
 
-פתחו issue בכתובת https://github.com/OWNER/odm-linux/issues וצרפו: גרסת ODM Linux
+פתחו issue בכתובת https://github.com/Guy008/odm-linux/issues וצרפו: גרסת ODM Linux
 (‏`odm --version`), ההפצה ודרך ההתקנה, יצרן/דגם/קושחה של המצלמה (מתוך `odm info`),
 הפקודה שהרצתם והשגיאה. **הסירו קודם סיסמאות, טוקנים, כתובות IP ציבוריות ומספרים סידוריים.**
 

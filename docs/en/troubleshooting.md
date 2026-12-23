@@ -72,7 +72,7 @@ reliable way back to a position.
 
 ## Reporting a problem
 
-Open an issue at https://github.com/OWNER/odm-linux/issues with: the ODM Linux
+Open an issue at https://github.com/Guy008/odm-linux/issues with: the ODM Linux
 version (`odm --version`), your distribution and install method, the camera
 brand/model/firmware (from `odm info`), the command you ran and the error.
 **Remove passwords, tokens, public IP addresses and serial numbers first.**

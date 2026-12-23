@@ -20,6 +20,6 @@ ODM Linux הוא כלי לניהול מצלמות IP בפרוטוקול ONVIF: �
 | [שאלות נפוצות](faq.md) | תשובות קצרות |
 | [ספריית Python](library.md) | שימוש ב-ODM Linux מתוך סקריפטים |
 
-אתר הפרויקט: https://github.com/OWNER/odm-linux
+אתר הפרויקט: https://github.com/Guy008/odm-linux
 
 </div>

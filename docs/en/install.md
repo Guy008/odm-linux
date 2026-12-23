@@ -3,7 +3,7 @@
 [Manual index](index.md) · [עברית](../he/install.md)
 
 Download the files from the
-[Releases page](https://github.com/OWNER/odm-linux/releases). Each release also
+[Releases page](https://github.com/Guy008/odm-linux/releases). Each release also
 contains `SHA256SUMS`; check a download with `sha256sum -c SHA256SUMS --ignore-missing`.
 
 `<ver>` below is the version number, for example `0.2.0`.
@@ -94,7 +94,7 @@ integration tool if you want one. Remove: delete the file.
 No root needed; everything goes to your home directory. Needs Python 3.10+.
 
 ```bash
-git clone https://github.com/OWNER/odm-linux.git
+git clone https://github.com/Guy008/odm-linux.git
 cd odm-linux
 ./install.sh              # app + command line + menu entry
 ./install.sh --no-gui     # command line and server only (no PySide6, much smaller)
@@ -121,7 +121,7 @@ its unit from `~/.config/systemd/user`.
 pipx without cloning:
 
 ```bash
-pipx install "odm-linux[gui] @ git+https://github.com/OWNER/odm-linux.git"
+pipx install "odm-linux[gui] @ git+https://github.com/Guy008/odm-linux.git"
 odm desktop               # add the menu entry
 # remove: odm desktop --remove && pipx uninstall odm-linux
 ```

@@ -6,7 +6,7 @@ code are all welcome.
 ## Development setup
 
 ```bash
-git clone https://github.com/OWNER/odm-linux.git
+git clone https://github.com/Guy008/odm-linux.git
 cd odm-linux
 python3 -m venv .venv
 .venv/bin/pip install -e ".[gui,test]"

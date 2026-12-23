@@ -17,7 +17,7 @@ def main() -> int:
               "python3-pyside6.qtmultimedia python3-pyside6.qtmultimediawidgets python3-pyside6.qtsvg\n"
               "  Fedora:  sudo dnf install python3-pyside6      Arch:  sudo pacman -S pyside6\n"
               "  Older distributions (Debian 12, Ubuntu 22.04/24.04): pipx install 'odm-linux[gui]'\n"
-              "  More: https://github.com/OWNER/odm-linux/blob/main/docs/INSTALL.md", file=sys.stderr)
+              "  More: https://github.com/Guy008/odm-linux/blob/main/docs/INSTALL.md", file=sys.stderr)
         return 1
     from .main_window import MainWindow
 

@@ -4,7 +4,7 @@
 
 [לתוכן העניינים](index.md) · [English](../en/install.md)
 
-את הקבצים מורידים מ[דף ה-Releases](https://github.com/OWNER/odm-linux/releases).
+את הקבצים מורידים מ[דף ה-Releases](https://github.com/Guy008/odm-linux/releases).
 בכל גרסה יש גם קובץ `SHA256SUMS`; כך בודקים הורדה:
 `sha256sum -c SHA256SUMS --ignore-missing`.
 
@@ -100,7 +100,7 @@ alias odm='~/Apps/ODM_Linux-<ver>-x86_64.AppImage --cli'
 לא צריך הרשאות root; הכול מותקן בתיקיית הבית. דרוש Python 3.10 ומעלה.
 
 ```bash
-git clone https://github.com/OWNER/odm-linux.git
+git clone https://github.com/Guy008/odm-linux.git
 cd odm-linux
 ./install.sh              # app + command line + menu entry
 ./install.sh --no-gui     # command line and server only
@@ -127,7 +127,7 @@ cd odm-linux
 ‏pipx בלי לשכפל את המאגר:
 
 ```bash
-pipx install "odm-linux[gui] @ git+https://github.com/OWNER/odm-linux.git"
+pipx install "odm-linux[gui] @ git+https://github.com/Guy008/odm-linux.git"
 odm desktop               # add the menu entry
 # remove: odm desktop --remove && pipx uninstall odm-linux
 ```
