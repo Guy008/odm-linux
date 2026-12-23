@@ -63,7 +63,7 @@ Profile S** (גילוי, ניהול מכשיר, פרופילי מדיה, הזר�
 | ‏Debian 12, ‏Ubuntu 22.04 / 24.04, ‏Mint 21/22 | ‏deb (שורת פקודה, שרת) | ‏AppImage או pipx | חבילות בקונטיינרים; ממשק AppImage ב-Debian 12 |
 | ‏Fedora | ‏rpm | ‏python3-pyside6 | ‏Fedora 41 (חבילה וממשק AppImage) |
 | דמויות RHEL, ‏openSUSE | ‏rpm | ‏AppImage אם אין PySide6 | לא נבדק |
-| ‏Arch, ‏Manjaro | ‏AUR / ‏pkg.tar.zst | ‏`pyside6` | ‏Arch בקונטיינר |
+| ‏Arch, ‏Manjaro | ‏pkg.tar.zst | ‏`pyside6` | ‏Arch בקונטיינר |
 | לינוקס x86_64 אחר, glibc 2.35+ | ‏AppImage | כלול | |
 | כל לינוקס עם Python 3.10+ | ‏pipx / ‏install.sh | ‏PySide6 מ-PyPI | |
 | ‏Windows 10/11 ‏x64 | מתקין | כלול | **ניסיוני, CI בלבד** |

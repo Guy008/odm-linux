@@ -53,7 +53,7 @@ From the [Releases page](https://github.com/Guy008/odm-linux/releases):
 |---|---|
 | Debian, Ubuntu, Linux Mint | `odm-linux_<ver>_all.deb` |
 | Fedora, RHEL-likes, openSUSE | `odm-linux-<ver>-1.noarch.rpm` |
-| Arch, Manjaro | AUR `odm-linux`, or `odm-linux-<ver>-1-any.pkg.tar.zst` |
+| Arch, Manjaro | `odm-linux-<ver>-1-any.pkg.tar.zst` |
 | Any x86_64 Linux (glibc 2.35+) | `ODM_Linux-<ver>-x86_64.AppImage` |
 | Windows 10/11 x64 (experimental) | `ODM_Linux-<ver>-windows-x64-setup.exe` |
 
@@ -65,7 +65,7 @@ sudo apt install ./odm-linux_<ver>_all.deb
 # Fedora
 sudo dnf install ./odm-linux-<ver>-1.noarch.rpm
 # Arch / Manjaro
-yay -S odm-linux                      # or: sudo pacman -U odm-linux-<ver>-1-any.pkg.tar.zst
+sudo pacman -U odm-linux-<ver>-1-any.pkg.tar.zst
 sudo pacman -S pyside6                # for the GUI
 # Any distribution
 chmod +x ODM_Linux-<ver>-x86_64.AppImage && ./ODM_Linux-<ver>-x86_64.AppImage

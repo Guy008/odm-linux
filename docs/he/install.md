@@ -17,7 +17,7 @@
 | ‏Debian 13 ומעלה, Ubuntu 25.04 ומעלה, Mint שמבוסס עליהן | `.deb` | `.deb` (עם PySide6 של ההפצה) |
 | ‏Debian 12, ‏Ubuntu 22.04 / 24.04, ‏Mint 21/22 | `.deb` | ‏AppImage, או pipx / `install.sh` |
 | ‏Fedora, הפצות דמויות RHEL, ‏openSUSE | `.rpm` | `.rpm` (ב-Fedora יש PySide6) |
-| ‏Arch, ‏Manjaro | ‏AUR / `.pkg.tar.zst` | אותו דבר, ועוד `pacman -S pyside6` |
+| ‏Arch, ‏Manjaro | `.pkg.tar.zst` | אותו דבר, ועוד `pacman -S pyside6` |
 | כל לינוקס x86_64 אחר (glibc 2.35 ומעלה) | ‏AppImage (`--cli`, `--server`) | ‏AppImage |
 | ‏Windows 10 / 11 ‏x64 (ניסיוני) | מתקין | מתקין |
 
@@ -58,13 +58,7 @@ sudo zypper install ./odm-linux-<ver>-1.noarch.rpm
 
 ## ‏Arch Linux, ‏Manjaro
 
-מה-AUR (החבילה `odm-linux`), בעזרת כלי ה-AUR שלכם:
-
-```bash
-yay -S odm-linux
-```
-
-או מקובץ החבילה שבדף הגרסה:
+מקובץ החבילה שב[דף ה-Releases](https://github.com/Guy008/odm-linux/releases):
 
 ```bash
 sudo pacman -U odm-linux-<ver>-1-any.pkg.tar.zst

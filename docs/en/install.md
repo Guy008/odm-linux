@@ -15,7 +15,7 @@ contains `SHA256SUMS`; check a download with `sha256sum -c SHA256SUMS --ignore-m
 | Debian 13+, Ubuntu 25.04+, Mint based on them | `.deb` | `.deb` (uses the distribution's PySide6) |
 | Debian 12, Ubuntu 22.04 / 24.04, Mint 21/22 | `.deb` | AppImage, or pipx / `install.sh` |
 | Fedora, RHEL-likes, openSUSE | `.rpm` | `.rpm` (Fedora ships PySide6) |
-| Arch, Manjaro | AUR / `.pkg.tar.zst` | same, plus `pacman -S pyside6` |
+| Arch, Manjaro | `.pkg.tar.zst` | same, plus `pacman -S pyside6` |
 | Any other x86_64 Linux (glibc 2.35+) | AppImage (`--cli`, `--server`) | AppImage |
 | Windows 10 / 11 x64 (experimental) | installer | installer |
 
@@ -55,13 +55,7 @@ Remove: `sudo dnf remove odm-linux`.
 
 ## Arch Linux, Manjaro
 
-From the AUR (package `odm-linux`), with your AUR helper:
-
-```bash
-yay -S odm-linux
-```
-
-or the package file from the release:
+With the package file from the [Releases page](https://github.com/Guy008/odm-linux/releases):
 
 ```bash
 sudo pacman -U odm-linux-<ver>-1-any.pkg.tar.zst

@@ -64,7 +64,7 @@ T and G features are only partly covered - mostly through the generic
 | Debian 12, Ubuntu 22.04 / 24.04, Mint 21/22 | .deb (CLI, server) | AppImage or pipx | packages in containers; AppImage GUI on Debian 12 |
 | Fedora | .rpm | python3-pyside6 | Fedora 41 (package and AppImage GUI) |
 | RHEL-likes, openSUSE | .rpm | AppImage if no PySide6 | not tested |
-| Arch, Manjaro | AUR / .pkg.tar.zst | `pyside6` | Arch in a container |
+| Arch, Manjaro | .pkg.tar.zst | `pyside6` | Arch in a container |
 | Other x86_64 Linux, glibc 2.35+ | AppImage | bundled | |
 | Any Linux, Python 3.10+ | pipx / install.sh | PySide6 from PyPI | |
 | Windows 10/11 x64 | installer | bundled | **experimental, CI only** |
