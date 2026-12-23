@@ -2,7 +2,7 @@
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
-## [0.2.0] - unreleased
+## [0.2.0] - 2026-12-23
 
 First public release.
 
